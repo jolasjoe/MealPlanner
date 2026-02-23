@@ -1,0 +1,158 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-stylesheet type="text/xsl" href="mealplan.xsl"?>
+<mealplan>
+    <title>Auto-Generated Weekly Meal Plan</title>
+    <household_size>3</household_size>
+    <diet_preference>Non-Veg Mix</diet_preference>
+    <conditions>PCOS, Anemia</conditions>
+    <excluded_regions>Kodagu</excluded_regions>
+    <status>confirmed</status>
+
+    <day name="Monday" date="2026-02-23">
+        <meal type="Breakfast">
+            <name>Millet Idli (Foxtail Millet)</name>
+            <region>Tamil Nadu</region>
+            <diet_type>Veg</diet_type>
+            <gi>Low</gi>
+            <pcos_friendly>true</pcos_friendly>
+            <servings>3</servings>
+            <macros>
+                <protein>4</protein>
+                <fiber>5</fiber>
+                <fat>1</fat>
+                <carbs>22</carbs>
+                <calories>112</calories>
+            </macros>
+            <prep_note>Soak Rice &amp; Urad Dal on Sunday Morning; Grind Sunday Night</prep_note>
+            <batter_status>ready</batter_status>
+        </meal>
+        <meal type="Lunch">
+            <name>Keerai Sambar (Spinach Dal) + Carrot Poriyal</name>
+            <region>Tamil Nadu</region>
+            <diet_type>Veg</diet_type>
+            <gi>Low</gi>
+            <pcos_friendly>true</pcos_friendly>
+            <servings>3</servings>
+            <macros>
+                <protein>8</protein>
+                <fiber>6</fiber>
+                <fat>2</fat>
+                <carbs>15</carbs>
+                <calories>110</calories>
+            </macros>
+        </meal>
+        <meal type="Dinner">
+            <name>Grilled Pepper Chicken</name>
+            <region>Chettinad</region>
+            <diet_type>Non-Veg</diet_type>
+            <gi>Low</gi>
+            <pcos_friendly>true</pcos_friendly>
+            <servings>3</servings>
+            <macros>
+                <protein>25</protein>
+                <fiber>1</fiber>
+                <fat>8</fat>
+                <carbs>2</carbs>
+                <calories>180</calories>
+            </macros>
+        </meal>
+    </day>
+
+    <day name="Tuesday" date="2026-02-24">
+        <meal type="Breakfast">
+            <name>Paniyaram (Leftover Batter)</name>
+            <region>Tamil Nadu</region>
+            <diet_type>Veg</diet_type>
+            <gi>Low</gi>
+            <pcos_friendly>true</pcos_friendly>
+            <servings>3</servings>
+            <macros>
+                <protein>4</protein>
+                <fiber>3</fiber>
+                <fat>3</fat>
+                <carbs>20</carbs>
+                <calories>123</calories>
+            </macros>
+            <batter_status>leftover from Monday Idli batter</batter_status>
+        </meal>
+        <meal type="Lunch">
+            <name>Gongura Pappu (Sorrel Leaf Dal)</name>
+            <region>Andhra</region>
+            <diet_type>Veg</diet_type>
+            <gi>Low</gi>
+            <pcos_friendly>true</pcos_friendly>
+            <servings>3</servings>
+            <macros>
+                <protein>9</protein>
+                <fiber>5</fiber>
+                <fat>2</fat>
+                <carbs>18</carbs>
+                <calories>126</calories>
+            </macros>
+        </meal>
+        <meal type="Dinner">
+            <name>Nethili Fry (Anchovy Fry)</name>
+            <region>Mangalorean</region>
+            <diet_type>Non-Veg</diet_type>
+            <gi>Low</gi>
+            <pcos_friendly>true</pcos_friendly>
+            <servings>3</servings>
+            <macros>
+                <protein>20</protein>
+                <fiber>0</fiber>
+                <fat>10</fat>
+                <carbs>3</carbs>
+                <calories>182</calories>
+            </macros>
+        </meal>
+    </day>
+
+    <day name="Wednesday" date="2026-02-25">
+        <meal type="Breakfast">
+            <name>Pesarattu (Moong Dal Dosa)</name>
+            <region>Andhra</region>
+            <diet_type>Veg</diet_type>
+            <gi>Low</gi>
+            <pcos_friendly>true</pcos_friendly>
+            <servings>3</servings>
+            <macros>
+                <protein>12</protein>
+                <fiber>7</fiber>
+                <fat>3</fat>
+                <carbs>25</carbs>
+                <calories>175</calories>
+            </macros>
+            <prep_note>Soak Green Moong Dal Tuesday Night</prep_note>
+        </meal>
+        <meal type="Lunch">
+            <name>Ragi Mudde with Saaru</name>
+            <region>Mangalorean</region>
+            <diet_type>Veg</diet_type>
+            <gi>Low</gi>
+            <pcos_friendly>true</pcos_friendly>
+            <servings>3</servings>
+            <macros>
+                <protein>7</protein>
+                <fiber>11</fiber>
+                <fat>2</fat>
+                <carbs>30</carbs>
+                <calories>166</calories>
+            </macros>
+        </meal>
+        <meal type="Dinner">
+            <name>Mor Kuzhambu (Buttermilk Curry)</name>
+            <region>Tamil Nadu</region>
+            <diet_type>Veg</diet_type>
+            <gi>Low</gi>
+            <pcos_friendly>true</pcos_friendly>
+            <servings>3</servings>
+            <macros>
+                <protein>6</protein>
+                <fiber>2</fiber>
+                <fat>3</fat>
+                <carbs>10</carbs>
+                <calories>91</calories>
+            </macros>
+        </meal>
+    </day>
+</mealplan>

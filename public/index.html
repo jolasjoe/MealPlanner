@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>South Indian Meal Planner</title>
+    <meta name="description"
+        content="AI-powered South Indian meal planner with health condition optimization, batter lifecycle management, and regional diversity.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- Progress Bar -->
+        <div class="progress-bar">
+            <div class="progress-track">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+            <div class="progress-steps">
+                <div class="step-dot active" data-step="1">1</div>
+                <div class="step-dot" data-step="2">2</div>
+                <div class="step-dot" data-step="3">3</div>
+                <div class="step-dot" data-step="4">4</div>
+                <div class="step-dot" data-step="5">5</div>
+            </div>
+        </div>
+
+        <!-- Step 1: Household Size -->
+        <section class="step active" id="step1">
+            <div class="step-header">
+                <span class="step-label">Step 1 of 5</span>
+                <h1>How many people are you planning for?</h1>
+                <p class="step-subtitle">This helps us calibrate portions, batter yield, and ingredient quantities for
+                    your household.</p>
+            </div>
+            <div class="household-picker">
+                <button class="count-btn minus" id="countMinus">−</button>
+                <div class="count-display" id="countDisplay">2</div>
+                <button class="count-btn plus" id="countPlus">+</button>
+            </div>
+            <p class="count-hint" id="countHint">A couple — perfect portions, minimal leftovers.</p>
+            <button class="btn-next" id="btn1Next">Continue →</button>
+        </section>
+
+        <!-- Step 2: Diet Preference -->
+        <section class="step" id="step2">
+            <div class="step-header">
+                <span class="step-label">Step 2 of 5</span>
+                <h1>What's your diet preference?</h1>
+                <p class="step-subtitle">Pick one. This filters the recipe database for your entire plan.</p>
+            </div>
+            <div class="mcq-grid single" id="dietOptions">
+                <div class="mcq-card" data-value="Veg">
+                    <div class="mcq-icon">🥬</div>
+                    <div class="mcq-label">Vegetarian</div>
+                    <div class="mcq-desc">Pure veg. No meat, fish, or eggs.</div>
+                    <div class="mcq-check">✓</div>
+                </div>
+                <div class="mcq-card" data-value="Egg">
+                    <div class="mcq-icon">🥚</div>
+                    <div class="mcq-label">Eggetarian</div>
+                    <div class="mcq-desc">Vegetarian + eggs. No meat or fish.</div>
+                    <div class="mcq-check">✓</div>
+                </div>
+                <div class="mcq-card" data-value="Non-Veg Mix">
+                    <div class="mcq-icon">🍗</div>
+                    <div class="mcq-label">Non-Veg Mix</div>
+                    <div class="mcq-desc">Chicken, fish, eggs — balanced with veg days.</div>
+                    <div class="mcq-check">✓</div>
+                </div>
+            </div>
+            <div class="step-nav">
+                <button class="btn-back" data-target="1">← Back</button>
+                <button class="btn-next" id="btn2Next" disabled>Continue →</button>
+            </div>
+        </section>
+
+        <!-- Step 3: Health Conditions -->
+        <section class="step" id="step3">
+            <div class="step-header">
+                <span class="step-label">Step 3 of 5</span>
+                <h1>Any health conditions?</h1>
+                <p class="step-subtitle">Select all that apply. The rule engine adjusts your meals accordingly. Select
+                    none if healthy.</p>
+            </div>
+            <div class="mcq-grid multi" id="conditionOptions">
+                <div class="mcq-card" data-value="pcos">
+                    <div class="mcq-icon">🩺</div>
+                    <div class="mcq-label">PCOS</div>
+                    <div class="mcq-desc">Hormonal imbalance affecting metabolism & weight.</div>
+                    <div class="mcq-check">✓</div>
+                </div>
+                <div class="mcq-card" data-value="thyroid">
+                    <div class="mcq-icon">🦋</div>
+                    <div class="mcq-label">Thyroid</div>
+                    <div class="mcq-desc">Underactive thyroid, affects energy & weight gain.</div>
+                    <div class="mcq-check">✓</div>
+                </div>
+                <div class="mcq-card" data-value="bp">
+                    <div class="mcq-icon">💓</div>
+                    <div class="mcq-label">Blood Pressure</div>
+                    <div class="mcq-desc">Hypertension, requires low-sodium diet.</div>
+                    <div class="mcq-check">✓</div>
+                </div>
+                <div class="mcq-card" data-value="diabetes">
+                    <div class="mcq-icon">🍬</div>
+                    <div class="mcq-label">Diabetes</div>
+                    <div class="mcq-desc">Type 2, needs strict blood sugar management.</div>
+                    <div class="mcq-check">✓</div>
+                </div>
+                <div class="mcq-card" data-value="obesity">
+                    <div class="mcq-icon">⚖️</div>
+                    <div class="mcq-label">Obesity</div>
+                    <div class="mcq-desc">BMI ≥ 30, calorie-deficit and portion control.</div>
+                    <div class="mcq-check">✓</div>
+                </div>
+                <div class="mcq-card" data-value="highfat">
+                    <div class="mcq-icon">🏋️</div>
+                    <div class="mcq-label">High Body Fat %</div>
+                    <div class="mcq-desc">Elevated fat ratio, needs protein-heavy plan.</div>
+                    <div class="mcq-check">✓</div>
+                </div>
+                <div class="mcq-card" data-value="cholesterol">
+                    <div class="mcq-icon">🫀</div>
+                    <div class="mcq-label">High Cholesterol</div>
+                    <div class="mcq-desc">Elevated LDL, heart-healthy diet needed.</div>
+                    <div class="mcq-check">✓</div>
+                </div>
+                <div class="mcq-card" data-value="anemia">
+                    <div class="mcq-icon">🩸</div>
+                    <div class="mcq-label">Anemia</div>
+                    <div class="mcq-desc">Iron deficiency, iron + Vitamin C pairing.</div>
+                    <div class="mcq-check">✓</div>
+                </div>
+                <div class="mcq-card" data-value="ibs">
+                    <div class="mcq-icon">🫃</div>
+                    <div class="mcq-label">Bloating / IBS</div>
+                    <div class="mcq-desc">Digestive sensitivity, gut-friendly foods.</div>
+                    <div class="mcq-check">✓</div>
+                </div>
+                <div class="mcq-card" data-value="calcium">
+                    <div class="mcq-icon">🦴</div>
+                    <div class="mcq-label">Calcium Deficiency</div>
+                    <div class="mcq-desc">Weak bones, Ragi & dairy focus.</div>
+                    <div class="mcq-check">✓</div>
+                </div>
+                <div class="mcq-card" data-value="pregnancy">
+                    <div class="mcq-icon">🤰</div>
+                    <div class="mcq-label">Pregnancy</div>
+                    <div class="mcq-desc">Special pre/postpartum nutritional needs.</div>
+                    <div class="mcq-check">✓</div>
+                </div>
+                <div class="mcq-card" data-value="stress">
+                    <div class="mcq-icon">💤</div>
+                    <div class="mcq-label">Stress / Poor Sleep</div>
+                    <div class="mcq-desc">Magnesium-rich, light dinner focus.</div>
+                    <div class="mcq-check">✓</div>
+                </div>
+            </div>
+            <div class="step-nav">
+                <button class="btn-back" data-target="2">← Back</button>
+                <button class="btn-next" id="btn3Next">Continue →</button>
+            </div>
+        </section>
+
+        <!-- Step 4: Regional Exclusions -->
+        <section class="step" id="step4">
+            <div class="step-header">
+                <span class="step-label">Step 4 of 5</span>
+                <h1>Regional Style Exclusions</h1>
+                <p class="step-subtitle">A diverse plan draws from all South Indian regions. Tap any you'd like to
+                    <strong>exclude</strong>, or skip for maximum variety.
+                </p>
+            </div>
+            <div class="mcq-grid multi" id="regionOptions">
+                <div class="mcq-card exclude-card" data-value="Chettinad">
+                    <div class="mcq-icon">🌶️</div>
+                    <div class="mcq-label">Chettinad</div>
+                    <div class="mcq-desc">Bold, peppery & meat-forward.</div>
+                    <div class="mcq-check">✗</div>
+                </div>
+                <div class="mcq-card exclude-card" data-value="Udupi">
+                    <div class="mcq-icon">🙏</div>
+                    <div class="mcq-label">Udupi</div>
+                    <div class="mcq-desc">Pure Satvik, no onion/garlic.</div>
+                    <div class="mcq-check">✗</div>
+                </div>
+                <div class="mcq-card exclude-card" data-value="Malabar">
+                    <div class="mcq-icon">🥥</div>
+                    <div class="mcq-label">Malabar</div>
+                    <div class="mcq-desc">Coconut-rich, rice-heavy.</div>
+                    <div class="mcq-check">✗</div>
+                </div>
+                <div class="mcq-card exclude-card" data-value="Andhra">
+                    <div class="mcq-icon">🔥</div>
+                    <div class="mcq-label">Andhra / Telangana</div>
+                    <div class="mcq-desc">Fiery, tangy, chilli-heavy.</div>
+                    <div class="mcq-check">✗</div>
+                </div>
+                <div class="mcq-card exclude-card" data-value="Tamil Nadu">
+                    <div class="mcq-icon">🌿</div>
+                    <div class="mcq-label">Tamil Nadu</div>
+                    <div class="mcq-desc">Balanced Sambar/Rasam/Poriyal traditions.</div>
+                    <div class="mcq-check">✗</div>
+                </div>
+                <div class="mcq-card exclude-card" data-value="Kodagu">
+                    <div class="mcq-icon">🏔️</div>
+                    <div class="mcq-label">Kodagu (Coorg)</div>
+                    <div class="mcq-desc">Pork & game-meat, bamboo shoot flavors.</div>
+                    <div class="mcq-check">✗</div>
+                </div>
+                <div class="mcq-card exclude-card" data-value="Mangalorean">
+                    <div class="mcq-icon">⛵</div>
+                    <div class="mcq-label">Mangalorean</div>
+                    <div class="mcq-desc">Coastal, fish-centric, Neer Dosa tradition.</div>
+                    <div class="mcq-check">✗</div>
+                </div>
+            </div>
+            <div class="step-nav">
+                <button class="btn-back" data-target="3">← Back</button>
+                <button class="btn-next" id="btn4Next">Generate My Plan →</button>
+            </div>
+        </section>
+
+        <!-- Step 5: Meal Plan Result -->
+        <section class="step" id="step5">
+            <div class="step-header">
+                <span class="step-label">Step 5 of 5</span>
+                <h1>Your Weekly Meal Plan</h1>
+                <p class="step-subtitle" id="planSubtitle">Loading...</p>
+            </div>
+            <div id="loadingSpinner" class="loading-spinner">
+                <div class="spinner"></div>
+                <p>Applying health rules & batter lifecycle...</p>
+            </div>
+            <div id="planGrid" class="plan-grid" style="display: none;"></div>
+            <div id="planActions" class="plan-actions" style="display: none;">
+                <button class="btn-back" data-target="4">← Adjust Preferences</button>
+                <button class="btn-confirm" id="btnConfirm">✅ Confirm This Plan</button>
+            </div>
+        </section>
+
+        <!-- Confirmed Overlay → WhatsApp Panel -->
+        <div class="overlay" id="confirmOverlay" style="display: none;">
+            <div class="overlay-card wa-panel">
+                <div class="overlay-icon">📱</div>
+                <h2>Plan Confirmed!</h2>
+                <p>Now set up WhatsApp reminders to get your daily plan delivered.</p>
+
+                <!-- Status -->
+                <div class="wa-status" id="waStatus">
+                    <span class="wa-dot" id="waDot"></span>
+                    <span id="waStatusText">Connecting to WhatsApp...</span>
+                </div>
+
+                <!-- QR Code (shown while waiting for scan) -->
+                <div id="waQrContainer" style="display: none; text-align: center; margin: 15px 0;">
+                    <img id="waQrImage" src="" alt="WhatsApp QR Code"
+                        style="max-width: 240px; border-radius: 10px; box-shadow: 0 4px 16px rgba(0,0,0,0.15);" />
+                    <p style="font-size: 0.85em; color: var(--text-secondary); margin-top: 10px;">
+                        Scan with WhatsApp → <strong>Linked Devices</strong> → <strong>Link a Device</strong>
+                    </p>
+                </div>
+
+                <!-- Chat Selection with Search (shown once connected) -->
+                <div id="waChatSelection" style="display: none; margin-bottom: 20px;">
+                    <label
+                        style="display: block; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; color: var(--text-secondary); margin-bottom: 8px;">Send
+                        Reminders To</label>
+                    <div id="waChatLoading" style="text-align: center; padding: 20px; color: var(--text-secondary);">
+                        ⏳ Loading your chats...
+                    </div>
+                    <div id="waChatPicker" style="display: none;">
+                        <input type="text" id="waChatSearch" class="wa-input" placeholder="🔍  Filter chats..."
+                            style="margin-bottom: 0; border-radius: var(--radius-sm) var(--radius-sm) 0 0; box-sizing: border-box;" />
+                        <div id="waChatList"
+                            style="max-height: 240px; overflow-y: auto; border: 1px solid var(--border); border-top: none; border-radius: 0 0 var(--radius-sm) var(--radius-sm); background: var(--bg-card);">
+                        </div>
+                    </div>
+                    <div id="waChatSelected"
+                        style="margin-top: 8px; padding: 8px 12px; font-size: 0.9em; color: var(--accent); font-weight: 600; display: none;">
+                    </div>
+                </div>
+
+                <!-- Actions -->
+                <div style="display: flex; gap: 10px; margin-top: 15px;">
+                    <button class="btn-test" id="btnTestReminders" style="flex: 1;" disabled>
+                        🧪 Run Test Reminders (1s = 1d)
+                    </button>
+                    <button id="btnWaReset"
+                        style="margin: 0; padding: 10px 16px; border-radius: var(--radius-sm); background: #fff3e0; color: #e65100; border: 1px solid #ffcc80; font-size: 0.85em; font-weight: 600; cursor: pointer; white-space: nowrap;"
+                        onclick="resetWhatsApp()">
+                        🔄 Reset
+                    </button>
+                </div>
+
+                <!-- Progress Log -->
+                <div class="wa-progress" id="waProgress" style="display: none;">
+                    <div class="wa-progress-header">Test Progress</div>
+                    <div class="wa-log" id="waLog"></div>
+                </div>
+
+                <!-- Bottom Actions -->
+                <div class="wa-bottom-actions">
+                    <button class="btn-back" onclick="location.reload()" style="margin-top: 0;">Plan Another
+                        Week</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Swap Modal -->
+        <div class="overlay" id="swapOverlay" style="display: none;">
+            <div class="swap-modal">
+                <div class="swap-header">
+                    <h2 id="swapTitle">Swap Meal</h2>
+                    <button class="swap-close" id="swapClose">✕</button>
+                </div>
+                <div id="swapOptions" class="swap-options"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>

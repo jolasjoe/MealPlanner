@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-stylesheet type="text/xsl" href="prepschedule.xsl"?>
+<prepschedule>
+    <household_size>3</household_size>
+
+    <day name="Sunday (Planning Day)">
+        <task>
+            <time>08:00 AM</time>
+            <description>Soak Foxtail Millet &amp; Urad Dal (3 cups total for 3 people)</description>
+            <recipe>Millet Idli (Foxtail Millet)</recipe>
+            <batter_lifecycle>soaking</batter_lifecycle>
+        </task>
+        <task>
+            <time>08:00 PM</time>
+            <description>Grind Idli Batter and set to Ferment (yield: ~6 servings — enough for Mon Idli + Tue Paniyaram)</description>
+            <recipe>Millet Idli (Foxtail Millet)</recipe>
+            <batter_lifecycle>grinding → fermenting</batter_lifecycle>
+        </task>
+    </day>
+
+    <day name="Monday">
+        <task>
+            <time>06:00 AM</time>
+            <description>Batter is ready — use for Idli. Reserve leftover batter for tomorrow's Paniyaram.</description>
+            <recipe>Millet Idli (Foxtail Millet)</recipe>
+            <batter_lifecycle>ready</batter_lifecycle>
+        </task>
+        <task>
+            <time>09:00 PM</time>
+            <description>Soak Green Moong Dal for Wednesday Pesarattu (2 cups for 3 people)</description>
+            <recipe>Pesarattu (Moong Dal Dosa)</recipe>
+        </task>
+    </day>
+
+    <day name="Tuesday">
+        <task>
+            <time>06:00 AM</time>
+            <description>Use leftover batter (now slightly sour — perfect for Paniyaram)</description>
+            <recipe>Paniyaram (Leftover Batter)</recipe>
+            <batter_lifecycle>sour → used</batter_lifecycle>
+        </task>
+        <task>
+            <time>09:00 PM</time>
+            <description>Soak Sprouted Green Gram (Pasi Payiru) for Thursday Sundal snack</description>
+            <recipe>Sprouted Sundal (Pasi Payiru)</recipe>
+        </task>
+    </day>
+</prepschedule>

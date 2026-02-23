@@ -1,0 +1,41 @@
+# Dependencies
+node_modules/
+
+# WhatsApp Web.js session & cache (local auth, do not commit)
+.wwebjs_auth/
+.wwebjs_cache/
+
+# Environment and secrets
+.env
+.env.local
+.env.*.local
+
+# SQLite database (local/dev data; recreate with seed.js)
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+
+# Logs and temp
+logs/
+*.log
+npm-debug.log*
+tmp/
+temp/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE / editor
+.cursor/
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# Build / output (if added later)
+dist/
+build/
+out/
