@@ -21,7 +21,7 @@ A South Indian diet meal-planning app with WhatsApp reminders. Plan meals, manag
 1. **Clone the repo** (or use this folder after pushing to GitHub):
 
    ```bash
-   git clone https://github.com/YOUR_USERNAME/MealPlanner.git
+   git clone https://github.com/jolasjoe/MealPlanner.git
    cd MealPlanner
    ```
 
