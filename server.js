@@ -55,37 +55,36 @@ app.post('/api/generate-plan', async (req, res) => {
         recipes = recipes.filter(r => !excludedRegions.includes(r.region_tag));
     }
 
-    // Apply health-condition filters
-    if (conditions.includes('pcos')) {
-        recipes = recipes.filter(r => r.is_pcos_friendly);
+    // Apply health-condition filters (Top 10 India: diabetes, hypertension, thyroid, obesity-metabolic, cardiovascular, PCOS, NAFLD, anemia, CKD, dyslipidemia)
+    if (conditions.includes('diabetes')) {
+        recipes = recipes.filter(r => r.glycemic_index === 'Low');
+    }
+    if (conditions.includes('hypertension')) {
+        recipes = recipes.filter(r => r.sodium_level !== 'High');
     }
     if (conditions.includes('thyroid')) {
         recipes = recipes.filter(r => !r.is_goitrogenic);
     }
-    if (conditions.includes('bp')) {
-        recipes = recipes.filter(r => r.sodium_level !== 'High');
-    }
-    if (conditions.includes('diabetes')) {
-        recipes = recipes.filter(r => r.glycemic_index === 'Low');
-    }
-    if (conditions.includes('obesity') || conditions.includes('highfat')) {
+    if (conditions.includes('obesity-metabolic')) {
         recipes = recipes.filter(r => r.is_low_calorie);
     }
-    if (conditions.includes('cholesterol')) {
+    if (conditions.includes('cardiovascular')) {
         recipes = recipes.filter(r => r.is_cholesterol_friendly);
     }
+    if (conditions.includes('pcos')) {
+        recipes = recipes.filter(r => r.is_pcos_friendly);
+    }
+    if (conditions.includes('nafld')) {
+        recipes = recipes.filter(r => r.glycemic_index === 'Low' && r.is_low_calorie);
+    }
     if (conditions.includes('anemia')) {
-        // Prefer iron-rich, but don't exclusively filter (would be too restrictive)
         recipes.sort((a, b) => (b.is_iron_rich ? 1 : 0) - (a.is_iron_rich ? 1 : 0));
     }
-    if (conditions.includes('ibs')) {
-        recipes = recipes.filter(r => r.is_gut_friendly);
+    if (conditions.includes('ckd')) {
+        recipes = recipes.filter(r => r.sodium_level !== 'High');
     }
-    if (conditions.includes('calcium')) {
-        recipes.sort((a, b) => (b.is_calcium_rich ? 1 : 0) - (a.is_calcium_rich ? 1 : 0));
-    }
-    if (conditions.includes('stress')) {
-        recipes.sort((a, b) => (b.is_magnesium_rich ? 1 : 0) - (a.is_magnesium_rich ? 1 : 0));
+    if (conditions.includes('dyslipidemia')) {
+        recipes = recipes.filter(r => r.is_cholesterol_friendly);
     }
 
     // Categorize

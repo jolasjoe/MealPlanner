@@ -18,7 +18,7 @@ function goToStep(n) {
     document.getElementById(`step${n}`).classList.add('active');
 
     // Progress
-    progressFill.style.width = `${(n / 5) * 100}%`;
+    progressFill.style.width = `${(n / 4) * 100}%`;
     stepDots.forEach(dot => {
         const s = parseInt(dot.dataset.step);
         dot.classList.toggle('active', s === n);
@@ -27,8 +27,8 @@ function goToStep(n) {
 
     state.currentStep = n;
 
-    // Auto-trigger plan generation when arriving at step 5
-    if (n === 5) generatePlan();
+    // Auto-trigger plan generation when arriving at step 4
+    if (n === 4) generatePlan();
 }
 
 // Back buttons
@@ -99,14 +99,7 @@ document.getElementById('btn3Next').addEventListener('click', () => {
     goToStep(4);
 });
 
-// Step 4: Region Exclusions (multi-select)
-setupMultiSelect('regionOptions');
-document.getElementById('btn4Next').addEventListener('click', () => {
-    state.excludedRegions = getSelectedValues('regionOptions');
-    goToStep(5);
-});
-
-// ─── Step 5: Generate Plan ────────────────────────────
+// ─── Step 4: Generate Plan ────────────────────────────
 async function generatePlan() {
     const spinner = document.getElementById('loadingSpinner');
     const grid = document.getElementById('planGrid');
@@ -136,9 +129,8 @@ async function generatePlan() {
         state.dietPreference = selectedDiet ? selectedDiet.dataset.value : 'Mixed';
     }
     const condStr = state.conditions.length > 0 ? ` | Conditions: ${state.conditions.join(', ')}` : '';
-    const exclStr = state.excludedRegions.length > 0 ? ` | Excluded: ${state.excludedRegions.join(', ')}` : '';
     document.getElementById('planSubtitle').textContent =
-        `For ${state.householdSize} people · ${state.dietPreference}${condStr}${exclStr}`;
+        `For ${state.householdSize} people · ${state.dietPreference}${condStr}`;
 
     renderPlan(state.plan);
 
@@ -182,8 +174,8 @@ function renderPlan(plan) {
                         <div class="meal-title">${meal.title}</div>
                         <div class="meal-meta">${tagsHTML}</div>
                     </div>
-                    <button class="meal-swap" title="Swap this meal"
-                        data-day="${dayIdx}" data-slot="${slot.key}" data-id="${meal.id}">↻</button>
+                    <button class="meal-edit" title="Edit / change this meal"
+                        data-day="${dayIdx}" data-slot="${slot.key}" data-id="${meal.id}">Edit</button>
                 </div>`;
         });
 
@@ -197,11 +189,8 @@ function renderPlan(plan) {
         grid.appendChild(dayCard);
     });
 
-    // Swap buttons
-    grid.querySelectorAll('.meal-swap').forEach(btn => {
-        btn.addEventListener('click', () => {
-            openSwapModal(parseInt(btn.dataset.day), btn.dataset.slot, parseInt(btn.dataset.id));
-        });
+    grid.querySelectorAll('.meal-edit').forEach(btn => {
+        btn.addEventListener('click', () => openSwapModal(parseInt(btn.dataset.day), btn.dataset.slot, parseInt(btn.dataset.id)));
     });
 }
 

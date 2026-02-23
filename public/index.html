@@ -26,14 +26,13 @@
                 <div class="step-dot" data-step="2">2</div>
                 <div class="step-dot" data-step="3">3</div>
                 <div class="step-dot" data-step="4">4</div>
-                <div class="step-dot" data-step="5">5</div>
             </div>
         </div>
 
         <!-- Step 1: Household Size -->
         <section class="step active" id="step1">
             <div class="step-header">
-                <span class="step-label">Step 1 of 5</span>
+                <span class="step-label">Step 1 of 4</span>
                 <h1>How many people are you planning for?</h1>
                 <p class="step-subtitle">This helps us calibrate portions, batter yield, and ingredient quantities for
                     your household.</p>
@@ -50,7 +49,7 @@
         <!-- Step 2: Diet Preference -->
         <section class="step" id="step2">
             <div class="step-header">
-                <span class="step-label">Step 2 of 5</span>
+                <span class="step-label">Step 2 of 4</span>
                 <h1>What's your diet preference?</h1>
                 <p class="step-subtitle">Pick one. This filters the recipe database for your entire plan.</p>
             </div>
@@ -83,154 +82,83 @@
         <!-- Step 3: Health Conditions -->
         <section class="step" id="step3">
             <div class="step-header">
-                <span class="step-label">Step 3 of 5</span>
+                <span class="step-label">Step 3 of 4</span>
                 <h1>Any health conditions?</h1>
                 <p class="step-subtitle">Select all that apply. The rule engine adjusts your meals accordingly. Select
                     none if healthy.</p>
             </div>
             <div class="mcq-grid multi" id="conditionOptions">
-                <div class="mcq-card" data-value="pcos">
-                    <div class="mcq-icon">🩺</div>
-                    <div class="mcq-label">PCOS</div>
-                    <div class="mcq-desc">Hormonal imbalance affecting metabolism & weight.</div>
+                <div class="mcq-card" data-value="diabetes">
+                    <div class="mcq-icon">🍬</div>
+                    <div class="mcq-label">Diabetes (Type 2)</div>
+                    <div class="mcq-desc">High-fiber whole grains & low-GI foods to stabilize blood sugar.</div>
+                    <div class="mcq-check">✓</div>
+                </div>
+                <div class="mcq-card" data-value="hypertension">
+                    <div class="mcq-icon">💓</div>
+                    <div class="mcq-label">Hypertension</div>
+                    <div class="mcq-desc">Low sodium, more potassium-rich natural foods.</div>
                     <div class="mcq-check">✓</div>
                 </div>
                 <div class="mcq-card" data-value="thyroid">
                     <div class="mcq-icon">🦋</div>
-                    <div class="mcq-label">Thyroid</div>
-                    <div class="mcq-desc">Underactive thyroid, affects energy & weight gain.</div>
+                    <div class="mcq-label">Thyroid Disorders</div>
+                    <div class="mcq-desc">Iodized salt; monitor goitrogenic veggies (e.g. raw cabbage).</div>
                     <div class="mcq-check">✓</div>
                 </div>
-                <div class="mcq-card" data-value="bp">
-                    <div class="mcq-icon">💓</div>
-                    <div class="mcq-label">Blood Pressure</div>
-                    <div class="mcq-desc">Hypertension, requires low-sodium diet.</div>
-                    <div class="mcq-check">✓</div>
-                </div>
-                <div class="mcq-card" data-value="diabetes">
-                    <div class="mcq-icon">🍬</div>
-                    <div class="mcq-label">Diabetes</div>
-                    <div class="mcq-desc">Type 2, needs strict blood sugar management.</div>
-                    <div class="mcq-check">✓</div>
-                </div>
-                <div class="mcq-card" data-value="obesity">
+                <div class="mcq-card" data-value="obesity-metabolic">
                     <div class="mcq-icon">⚖️</div>
-                    <div class="mcq-label">Obesity</div>
-                    <div class="mcq-desc">BMI ≥ 30, calorie-deficit and portion control.</div>
+                    <div class="mcq-label">Obesity & Metabolic Syndrome</div>
+                    <div class="mcq-desc">Calorie-dilute, nutrient-dense whole foods & quality protein.</div>
                     <div class="mcq-check">✓</div>
                 </div>
-                <div class="mcq-card" data-value="highfat">
-                    <div class="mcq-icon">🏋️</div>
-                    <div class="mcq-label">High Body Fat %</div>
-                    <div class="mcq-desc">Elevated fat ratio, needs protein-heavy plan.</div>
-                    <div class="mcq-check">✓</div>
-                </div>
-                <div class="mcq-card" data-value="cholesterol">
+                <div class="mcq-card" data-value="cardiovascular">
                     <div class="mcq-icon">🫀</div>
-                    <div class="mcq-label">High Cholesterol</div>
-                    <div class="mcq-desc">Elevated LDL, heart-healthy diet needed.</div>
+                    <div class="mcq-label">Cardiovascular Disease</div>
+                    <div class="mcq-desc">Limit saturated/trans fats; Omega-3 from seeds & nuts.</div>
+                    <div class="mcq-check">✓</div>
+                </div>
+                <div class="mcq-card" data-value="pcos">
+                    <div class="mcq-icon">🩺</div>
+                    <div class="mcq-label">PCOS</div>
+                    <div class="mcq-desc">Low-glycemic meals for insulin sensitivity & hormonal balance.</div>
+                    <div class="mcq-check">✓</div>
+                </div>
+                <div class="mcq-card" data-value="nafld">
+                    <div class="mcq-icon">🫘</div>
+                    <div class="mcq-label">Non-Alcoholic Fatty Liver Disease (NAFLD)</div>
+                    <div class="mcq-desc">Reduce added sugars (fructose) & refined oils.</div>
                     <div class="mcq-check">✓</div>
                 </div>
                 <div class="mcq-card" data-value="anemia">
                     <div class="mcq-icon">🩸</div>
-                    <div class="mcq-label">Anemia</div>
-                    <div class="mcq-desc">Iron deficiency, iron + Vitamin C pairing.</div>
+                    <div class="mcq-label">Iron-Deficiency Anemia</div>
+                    <div class="mcq-desc">Iron-rich foods + Vitamin C (lemon, amla) for absorption.</div>
                     <div class="mcq-check">✓</div>
                 </div>
-                <div class="mcq-card" data-value="ibs">
-                    <div class="mcq-icon">🫃</div>
-                    <div class="mcq-label">Bloating / IBS</div>
-                    <div class="mcq-desc">Digestive sensitivity, gut-friendly foods.</div>
+                <div class="mcq-card" data-value="ckd">
+                    <div class="mcq-icon">🔬</div>
+                    <div class="mcq-label">Chronic Kidney Disease (CKD)</div>
+                    <div class="mcq-desc">Monitor protein, salt & potassium to ease kidney workload.</div>
                     <div class="mcq-check">✓</div>
                 </div>
-                <div class="mcq-card" data-value="calcium">
-                    <div class="mcq-icon">🦴</div>
-                    <div class="mcq-label">Calcium Deficiency</div>
-                    <div class="mcq-desc">Weak bones, Ragi & dairy focus.</div>
-                    <div class="mcq-check">✓</div>
-                </div>
-                <div class="mcq-card" data-value="pregnancy">
-                    <div class="mcq-icon">🤰</div>
-                    <div class="mcq-label">Pregnancy</div>
-                    <div class="mcq-desc">Special pre/postpartum nutritional needs.</div>
-                    <div class="mcq-check">✓</div>
-                </div>
-                <div class="mcq-card" data-value="stress">
-                    <div class="mcq-icon">💤</div>
-                    <div class="mcq-label">Stress / Poor Sleep</div>
-                    <div class="mcq-desc">Magnesium-rich, light dinner focus.</div>
+                <div class="mcq-card" data-value="dyslipidemia">
+                    <div class="mcq-icon">📉</div>
+                    <div class="mcq-label">Dyslipidemia</div>
+                    <div class="mcq-desc">Soluble fiber (oats, legumes); avoid fried foods for cholesterol.</div>
                     <div class="mcq-check">✓</div>
                 </div>
             </div>
             <div class="step-nav">
                 <button class="btn-back" data-target="2">← Back</button>
-                <button class="btn-next" id="btn3Next">Continue →</button>
+                <button class="btn-next" id="btn3Next">Generate My Plan →</button>
             </div>
         </section>
 
-        <!-- Step 4: Regional Exclusions -->
+        <!-- Step 4: Meal Plan Result -->
         <section class="step" id="step4">
             <div class="step-header">
-                <span class="step-label">Step 4 of 5</span>
-                <h1>Regional Style Exclusions</h1>
-                <p class="step-subtitle">A diverse plan draws from all South Indian regions. Tap any you'd like to
-                    <strong>exclude</strong>, or skip for maximum variety.
-                </p>
-            </div>
-            <div class="mcq-grid multi" id="regionOptions">
-                <div class="mcq-card exclude-card" data-value="Chettinad">
-                    <div class="mcq-icon">🌶️</div>
-                    <div class="mcq-label">Chettinad</div>
-                    <div class="mcq-desc">Bold, peppery & meat-forward.</div>
-                    <div class="mcq-check">✗</div>
-                </div>
-                <div class="mcq-card exclude-card" data-value="Udupi">
-                    <div class="mcq-icon">🙏</div>
-                    <div class="mcq-label">Udupi</div>
-                    <div class="mcq-desc">Pure Satvik, no onion/garlic.</div>
-                    <div class="mcq-check">✗</div>
-                </div>
-                <div class="mcq-card exclude-card" data-value="Malabar">
-                    <div class="mcq-icon">🥥</div>
-                    <div class="mcq-label">Malabar</div>
-                    <div class="mcq-desc">Coconut-rich, rice-heavy.</div>
-                    <div class="mcq-check">✗</div>
-                </div>
-                <div class="mcq-card exclude-card" data-value="Andhra">
-                    <div class="mcq-icon">🔥</div>
-                    <div class="mcq-label">Andhra / Telangana</div>
-                    <div class="mcq-desc">Fiery, tangy, chilli-heavy.</div>
-                    <div class="mcq-check">✗</div>
-                </div>
-                <div class="mcq-card exclude-card" data-value="Tamil Nadu">
-                    <div class="mcq-icon">🌿</div>
-                    <div class="mcq-label">Tamil Nadu</div>
-                    <div class="mcq-desc">Balanced Sambar/Rasam/Poriyal traditions.</div>
-                    <div class="mcq-check">✗</div>
-                </div>
-                <div class="mcq-card exclude-card" data-value="Kodagu">
-                    <div class="mcq-icon">🏔️</div>
-                    <div class="mcq-label">Kodagu (Coorg)</div>
-                    <div class="mcq-desc">Pork & game-meat, bamboo shoot flavors.</div>
-                    <div class="mcq-check">✗</div>
-                </div>
-                <div class="mcq-card exclude-card" data-value="Mangalorean">
-                    <div class="mcq-icon">⛵</div>
-                    <div class="mcq-label">Mangalorean</div>
-                    <div class="mcq-desc">Coastal, fish-centric, Neer Dosa tradition.</div>
-                    <div class="mcq-check">✗</div>
-                </div>
-            </div>
-            <div class="step-nav">
-                <button class="btn-back" data-target="3">← Back</button>
-                <button class="btn-next" id="btn4Next">Generate My Plan →</button>
-            </div>
-        </section>
-
-        <!-- Step 5: Meal Plan Result -->
-        <section class="step" id="step5">
-            <div class="step-header">
-                <span class="step-label">Step 5 of 5</span>
+                <span class="step-label">Step 4 of 4</span>
                 <h1>Your Weekly Meal Plan</h1>
                 <p class="step-subtitle" id="planSubtitle">Loading...</p>
             </div>
@@ -240,7 +168,7 @@
             </div>
             <div id="planGrid" class="plan-grid" style="display: none;"></div>
             <div id="planActions" class="plan-actions" style="display: none;">
-                <button class="btn-back" data-target="4">← Adjust Preferences</button>
+                <button class="btn-back" data-target="3">← Adjust Preferences</button>
                 <button class="btn-confirm" id="btnConfirm">✅ Confirm This Plan</button>
             </div>
         </section>

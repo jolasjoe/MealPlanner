@@ -562,26 +562,24 @@ body::after {
     font-style: italic;
 }
 
-.meal-swap {
-    width: 32px;
-    height: 32px;
-    border-radius: 50%;
-    border: 1px solid var(--border);
-    background: transparent;
+.meal-edit {
+    font-size: 11px;
+    font-weight: 500;
     color: var(--text-tertiary);
-    font-size: 14px;
+    background: transparent;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 5px 10px;
     cursor: pointer;
     transition: var(--transition);
+    letter-spacing: 0.3px;
     flex-shrink: 0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
 }
 
-.meal-swap:hover {
-    border-color: var(--accent);
-    color: var(--accent);
-    background: var(--accent-glow);
+.meal-edit:hover {
+    color: var(--text-secondary);
+    border-color: rgba(255, 255, 255, 0.12);
+    background: rgba(255, 255, 255, 0.03);
 }
 
 /* ── Plan Actions ──────────────────────────────────── */
