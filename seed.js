@@ -2,7 +2,11 @@ const sqlite3 = require('sqlite3').verbose();
 const fs = require('fs');
 const path = require('path');
 
-const dbPath = path.join(__dirname, 'mealplanner.db');
+// Same path as server (project/data)
+const dataDir = process.env.MEALPLANNER_DATA_DIR || path.join(__dirname, 'data');
+fs.mkdirSync(dataDir, { recursive: true });
+try { fs.chmodSync(dataDir, 0o755); } catch (_) {}
+const dbPath = path.join(dataDir, 'mealplanner.db');
 
 // Remove existing DB to start fresh with new schema
 if (fs.existsSync(dbPath)) {
@@ -10,7 +14,7 @@ if (fs.existsSync(dbPath)) {
     console.log('Removed old database.');
 }
 
-const db = new sqlite3.Database(dbPath);
+const db = new sqlite3.Database(dbPath, sqlite3.OPEN_READWRITE | sqlite3.OPEN_CREATE);
 const schema = fs.readFileSync(path.join(__dirname, 'schema.sql'), 'utf-8');
 const recipes = JSON.parse(fs.readFileSync(path.join(__dirname, 'recipes_seed.json'), 'utf-8'));
 
@@ -65,25 +69,9 @@ db.serialize(() => {
         stmt.finalize();
         console.log(`${recipes.length} recipes inserted successfully.`);
 
-        // Insert a default user profile
-        db.run(`INSERT INTO user_profiles (
-            username, household_size, conditions, diet_preference,
-            excluded_regions, daily_calorie_target, daily_protein_min
-        ) VALUES (?, ?, ?, ?, ?, ?, ?)`, [
-            'user1',
-            2,
-            JSON.stringify([]),
-            'Non-Veg Mix',
-            JSON.stringify([]),
-            1800,
-            60
-        ], (err) => {
-            if (err) {
-                console.error('Error inserting default user:', err.message);
-            } else {
-                console.log('Default user profile created.');
-            }
-        });
+        // No default user is created here.
+        // Users register via the API, which stores username, password_hash,
+        // and profile preferences in user_profiles.
     });
 });
 

@@ -28,19 +28,22 @@ CREATE TABLE IF NOT EXISTS recipes (
 
 CREATE TABLE IF NOT EXISTS user_profiles (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
-    username TEXT DEFAULT 'user1',
+    username TEXT NOT NULL UNIQUE,
+    password_hash TEXT NOT NULL,
     household_size INTEGER DEFAULT 2,                -- Number of people to plan for
-    conditions TEXT,                                  -- JSON array: ['pcos', 'diabetes', 'obesity', ...]
-    diet_preference TEXT,                             -- 'Veg', 'Egg', 'Non-Veg Mix'
-    excluded_regions TEXT DEFAULT '[]',               -- JSON array: ['Udupi', 'Kodagu'] (empty = all included)
+    conditions TEXT,                                 -- JSON array: ['pcos', 'diabetes', 'obesity', ...]
+    diet_preference TEXT,                            -- 'Veg', 'Egg', 'Non-Veg Mix'
+    excluded_regions TEXT DEFAULT '[]',              -- JSON array: ['Udupi', 'Kodagu'] (empty = all included)
     daily_calorie_target INTEGER,
-    daily_protein_min INTEGER
+    daily_protein_min INTEGER,
+    calendar_feed_token TEXT                         -- Per-user secret token for .ics feed
 );
 
 CREATE TABLE IF NOT EXISTS meal_plans (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     user_id INTEGER,
     plan_date DATE,
+    plan_week_start DATE,             -- Monday of the week this plan belongs to
     meal_slot TEXT,                   -- 'Breakfast', 'Lunch', 'Snack', 'Dinner'
     recipe_id INTEGER,
     servings INTEGER DEFAULT 2,      -- Scaled by household_size

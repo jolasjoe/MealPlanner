@@ -5,8 +5,168 @@ const state = {
     dietPreference: null,
     conditions: [],
     excludedRegions: [],
-    plan: null
+    plan: null,
+    currentUser: null,
+    planWeeks: [],
+    viewWeekStart: null
 };
+
+// ─── API fetch with session cookie ─────────────────────
+function apiFetch(url, opts = {}) {
+    return fetch(url, { ...opts, credentials: 'include' });
+}
+
+// ─── Screens: auth | dashboard | wizard | viewPlan ─────
+function showScreen(name) {
+    document.getElementById('authScreen').style.display = name === 'auth' ? 'flex' : 'none';
+    document.getElementById('dashboardScreen').style.display = name === 'dashboard' ? 'block' : 'none';
+    document.getElementById('wizardScreen').style.display = name === 'wizard' ? 'block' : 'none';
+    document.getElementById('viewPlanScreen').style.display = name === 'viewPlan' ? 'block' : 'none';
+}
+
+async function checkAuth() {
+    const res = await apiFetch('/api/auth/me');
+    if (res.status === 401) { showScreen('auth'); return; }
+    const data = await res.json();
+    state.currentUser = data.user;
+    document.getElementById('dashboardUsername').textContent = data.user.username;
+    showScreen('dashboard');
+    await loadPlans();
+}
+
+async function loadPlans() {
+    const res = await apiFetch('/api/plans');
+    if (!res.ok) return;
+    const data = await res.json();
+    state.planWeeks = data.weeks || [];
+    const listEl = document.getElementById('weekList');
+    const emptyEl = document.getElementById('emptyPlans');
+    listEl.innerHTML = '';
+    if (state.planWeeks.length === 0) {
+        emptyEl.style.display = 'block';
+        return;
+    }
+    emptyEl.style.display = 'none';
+    state.planWeeks.forEach(weekStart => {
+        const m = new Date(weekStart + 'T12:00:00');
+        const label = `Week of ${m.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })}`;
+        const a = document.createElement('a');
+        a.href = '#';
+        a.className = 'week-card';
+        a.textContent = label;
+        a.dataset.week = weekStart;
+        a.addEventListener('click', (e) => { e.preventDefault(); openViewPlan(weekStart); });
+        listEl.appendChild(a);
+    });
+}
+
+function openViewPlan(weekStart) {
+    state.viewWeekStart = weekStart;
+    const m = new Date(weekStart + 'T12:00:00');
+    document.getElementById('viewPlanWeekTitle').textContent = `Week of ${m.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })}`;
+    showScreen('viewPlan');
+    loadViewPlan();
+}
+
+async function loadViewPlan() {
+    const weekStart = state.viewWeekStart;
+    const [planRes, agendaRes, feedRes] = await Promise.all([
+        apiFetch(`/api/plans/${weekStart}`),
+        apiFetch(`/api/plans/${weekStart}/agenda`),
+        apiFetch('/api/calendar/feed-url')
+    ]);
+    if (planRes.ok) {
+        const data = await planRes.json();
+        state.plan = data.plan;
+        const grid = document.getElementById('viewPlanGrid');
+        grid.innerHTML = '';
+        state.plan.forEach((dayData) => {
+            const dayCard = document.createElement('div');
+            dayCard.className = 'day-card';
+            const slots = [
+                { key: 'breakfast', label: 'Breakfast', icon: '🌅' },
+                { key: 'lunch', label: 'Lunch', icon: '🍛' },
+                { key: 'dinner', label: 'Dinner', icon: '🌙' }
+            ];
+            let mealsHTML = '';
+            slots.forEach(slot => {
+                const meal = dayData.meals[slot.key];
+                if (!meal) return;
+                let tags = `<span class="meal-tag tag-region">${meal.region}</span><span class="meal-tag tag-gi">GI: ${meal.gi}</span>`;
+                if (meal.batterStatus) tags += `<span class="meal-tag tag-batter">🔄 ${meal.batterStatus}</span>`;
+                if (meal.prepNote) tags += `<span class="meal-tag tag-prep">⚠ ${meal.prepNote}</span>`;
+                mealsHTML += `<div class="meal-row"><div class="meal-slot">${slot.icon} ${slot.label}</div><div class="meal-info"><div class="meal-title">${meal.title}</div><div class="meal-meta">${tags}</div></div></div>`;
+            });
+            dayCard.innerHTML = `<div class="day-header"><span class="day-name">${dayData.day}</span><span class="day-servings">${dayData.servings} servings</span></div>${mealsHTML}`;
+            grid.appendChild(dayCard);
+        });
+    }
+    if (agendaRes.ok) {
+        const data = await agendaRes.json();
+        const list = document.getElementById('agendaList');
+        list.innerHTML = (data.events || []).map(ev => {
+            const time = ev.time || '';
+            const reminder = ev.reminder_label ? ` <span class="agenda-reminder">📱 ${ev.reminder_label}</span>` : '';
+            return `<div class="agenda-item"><span class="agenda-date">${ev.date}</span> <span class="agenda-time">${time}</span> ${ev.title}${reminder}</div>`;
+        }).join('') || '<p class="text-muted">No agenda events.</p>';
+    }
+    if (feedRes.ok) {
+        const data = await feedRes.json();
+        document.getElementById('feedUrlInput').value = data.url || '';
+    }
+}
+
+document.getElementById('backToDashboard').addEventListener('click', (e) => { e.preventDefault(); showScreen('dashboard'); loadPlans(); });
+document.getElementById('btnCopyFeed').addEventListener('click', () => {
+    const input = document.getElementById('feedUrlInput');
+    input.select();
+    document.execCommand('copy');
+});
+
+document.getElementById('btnLogin').addEventListener('click', async () => {
+    const username = document.getElementById('authUsername').value.trim();
+    const password = document.getElementById('authPassword').value;
+    const errEl = document.getElementById('authError');
+    errEl.style.display = 'none';
+    const res = await apiFetch('/api/auth/login', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ username, password }) });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) { errEl.textContent = data.error || 'Login failed'; errEl.style.display = 'block'; return; }
+    await checkAuth();
+});
+
+document.getElementById('btnRegister').addEventListener('click', async () => {
+    const username = document.getElementById('authUsername').value.trim();
+    const password = document.getElementById('authPassword').value;
+    const errEl = document.getElementById('authError');
+    errEl.style.display = 'none';
+    if (password.length < 6) { errEl.textContent = 'Password must be at least 6 characters'; errEl.style.display = 'block'; return; }
+    const res = await apiFetch('/api/auth/register', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ username, password }) });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) { errEl.textContent = data.error || 'Registration failed'; errEl.style.display = 'block'; return; }
+    await checkAuth();
+});
+
+document.getElementById('btnLogout').addEventListener('click', async () => {
+    await apiFetch('/api/auth/logout', { method: 'POST' });
+    state.currentUser = null;
+    showScreen('auth');
+});
+
+document.getElementById('btnCreatePlan').addEventListener('click', (e) => {
+    e.preventDefault();
+    state.plan = null;
+    state.currentStep = 1;
+    goToStep(1);
+    showScreen('wizard');
+});
+
+document.getElementById('btnBackToPlans').addEventListener('click', () => {
+    document.getElementById('confirmOverlay').style.display = 'none';
+    showScreen('dashboard');
+    loadPlans();
+});
+
+document.addEventListener('DOMContentLoaded', () => { checkAuth(); });
 
 // ─── DOM Refs ─────────────────────────────────────────
 const progressFill = document.getElementById('progressFill');
@@ -109,7 +269,7 @@ async function generatePlan() {
     grid.style.display = 'none';
     actions.style.display = 'none';
 
-    const res = await fetch('/api/generate-plan', {
+    const res = await apiFetch('/api/generate-plan', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -119,6 +279,14 @@ async function generatePlan() {
             excludedRegions: state.excludedRegions
         })
     });
+
+    if (res.status === 401) {
+        showScreen('auth');
+        spinner.style.display = 'none';
+        grid.style.display = 'none';
+        actions.style.display = 'none';
+        return;
+    }
 
     const data = await res.json();
     state.plan = data.plan;
@@ -204,7 +372,7 @@ async function openSwapModal(dayIdx, slotKey, currentId) {
     optionsContainer.innerHTML = '<p style="color: var(--text-secondary); padding: 20px; text-align: center;">Loading alternatives...</p>';
     overlay.style.display = 'flex';
 
-    const res = await fetch('/api/swap-meal', {
+    const res = await apiFetch('/api/swap-meal', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -252,11 +420,30 @@ document.getElementById('swapOverlay').addEventListener('click', (e) => {
     if (e.target === e.currentTarget) document.getElementById('swapOverlay').style.display = 'none';
 });
 
-// ─── Confirm Plan → Show WhatsApp Panel ───────────────
+// ─── Confirm Plan → Save then show WhatsApp Panel ─────
 document.getElementById('btnConfirm').addEventListener('click', async () => {
+    if (!state.plan || state.plan.length !== 7) return;
+    // Monday of current week (or week containing "today" for the plan)
+    const now = new Date();
+    const day = now.getDay();
+    const diff = day === 0 ? -6 : 1 - day;
+    const monday = new Date(now);
+    monday.setDate(now.getDate() + diff);
+    const weekStart = monday.toISOString().slice(0, 10);
+
+    const saveRes = await apiFetch('/api/plans', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ weekStart, plan: state.plan, householdSize: state.householdSize })
+    });
+    if (!saveRes.ok) {
+        const err = await saveRes.json().catch(() => ({}));
+        alert(err.error || 'Failed to save plan.');
+        return;
+    }
+
     document.getElementById('confirmOverlay').style.display = 'flex';
-    // Trigger connection and start polling
-    await fetch('/api/whatsapp/connect', { method: 'POST' });
+    await apiFetch('/api/whatsapp/connect', { method: 'POST' });
     pollWhatsAppStatus();
     if (window._waInterval) clearInterval(window._waInterval);
     window._waInterval = setInterval(pollWhatsAppStatus, 2000);
@@ -265,7 +452,7 @@ document.getElementById('btnConfirm').addEventListener('click', async () => {
 // ─── Poll WhatsApp Status ─────────────────────────────
 async function pollWhatsAppStatus() {
     try {
-        const res = await fetch('/api/whatsapp/status');
+        const res = await apiFetch('/api/whatsapp/status');
         const data = await res.json();
         const dot = document.getElementById('waDot');
         const text = document.getElementById('waStatusText');
@@ -321,7 +508,7 @@ async function fetchWhatsAppChats() {
 
     while (retries < maxRetries) {
         try {
-            const res = await fetch('/api/whatsapp/chats');
+            const res = await apiFetch('/api/whatsapp/chats');
 
             if (!res.ok) {
                 throw new Error(`Server returned ${res.status}`);
@@ -438,7 +625,7 @@ async function resetWhatsApp() {
 
     if (window._waInterval) clearInterval(window._waInterval);
 
-    try { await fetch('/api/whatsapp/reset', { method: 'POST' }); } catch (_) { }
+    try { await apiFetch('/api/whatsapp/reset', { method: 'POST' }); } catch (_) { }
 
     // Reset UI
     document.getElementById('waDot').className = 'wa-dot';
@@ -461,7 +648,7 @@ async function resetWhatsApp() {
     resetBtn.textContent = '🔄 Reset';
 
     // Start a fresh connection
-    await fetch('/api/whatsapp/connect', { method: 'POST' });
+    await apiFetch('/api/whatsapp/connect', { method: 'POST' });
     window._waInterval = setInterval(pollWhatsAppStatus, 2000);
 }
 
@@ -479,7 +666,7 @@ document.getElementById('btnTestReminders').addEventListener('click', async () =
     log.innerHTML = '<div class="log-entry log-day">Starting 7-day simulation (1 sec = 1 day)...</div>';
 
     try {
-        const res = await fetch('/api/whatsapp/test-reminders', {
+        const res = await apiFetch('/api/whatsapp/test-reminders', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({

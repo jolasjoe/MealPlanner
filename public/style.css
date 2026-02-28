@@ -926,6 +926,249 @@ body::after {
     margin-top: 8px;
 }
 
+/* ── Auth screen ───────────────────────────────────── */
+#authScreen {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 80vh;
+    padding: 20px;
+}
+
+.auth-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 32px;
+    max-width: 380px;
+    width: 100%;
+}
+
+.auth-card h1 {
+    font-size: 1.75rem;
+    margin-bottom: 4px;
+}
+
+.auth-subtitle {
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+    margin-bottom: 24px;
+}
+
+.auth-form input {
+    display: block;
+    width: 100%;
+    padding: 12px 14px;
+    margin-bottom: 12px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    background: var(--bg-dark);
+    color: var(--text-primary);
+    font: inherit;
+    box-sizing: border-box;
+}
+
+.auth-form input:focus {
+    outline: none;
+    border-color: var(--accent);
+}
+
+.auth-error {
+    color: var(--red);
+    font-size: 0.9rem;
+    margin-bottom: 12px;
+}
+
+.auth-buttons {
+    display: flex;
+    gap: 10px;
+    margin-top: 16px;
+}
+
+.btn-primary {
+    padding: 12px 20px;
+    border-radius: var(--radius-sm);
+    background: var(--accent);
+    color: var(--bg-dark);
+    border: none;
+    font-weight: 600;
+    cursor: pointer;
+    font: inherit;
+}
+
+.btn-secondary {
+    padding: 12px 20px;
+    border-radius: var(--radius-sm);
+    background: transparent;
+    color: var(--accent);
+    border: 1px solid var(--accent);
+    font-weight: 600;
+    cursor: pointer;
+    font: inherit;
+}
+
+/* ── Dashboard ──────────────────────────────────────── */
+.dashboard-header {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-bottom: 28px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--border);
+}
+
+.dashboard-header h1 {
+    font-size: 1.5rem;
+    margin-right: auto;
+}
+
+.dashboard-user {
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+}
+
+.dashboard-actions {
+    display: flex;
+    gap: 10px;
+}
+
+.dashboard-content h2 {
+    font-size: 1.1rem;
+    margin-bottom: 16px;
+    color: var(--text-secondary);
+}
+
+.week-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.week-card {
+    display: block;
+    padding: 16px 20px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    color: var(--text-primary);
+    text-decoration: none;
+    transition: background 0.2s, border-color 0.2s;
+}
+
+.week-card:hover {
+    background: var(--bg-card-hover);
+    border-color: var(--border-hover);
+}
+
+.empty-state {
+    color: var(--text-secondary);
+    padding: 24px;
+    text-align: center;
+}
+
+/* ── View plan / Agenda / Calendar feed ──────────────── */
+.view-plan-header {
+    margin-bottom: 20px;
+}
+
+.back-link {
+    color: var(--accent);
+    text-decoration: none;
+    font-size: 0.9rem;
+    display: inline-block;
+    margin-bottom: 8px;
+}
+
+.back-link:hover {
+    text-decoration: underline;
+}
+
+.view-plan-header h2 {
+    font-size: 1.35rem;
+}
+
+#viewPlanScreen .plan-grid {
+    margin-bottom: 32px;
+}
+
+.agenda-section,
+.calendar-feed-section {
+    margin-bottom: 28px;
+}
+
+.agenda-section h3,
+.calendar-feed-section h3 {
+    font-size: 1rem;
+    margin-bottom: 8px;
+    color: var(--text-secondary);
+}
+
+.agenda-hint {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    margin-bottom: 12px;
+}
+
+.agenda-list {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+}
+
+.agenda-item {
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--border);
+    font-size: 0.95rem;
+}
+
+.agenda-item:last-child {
+    border-bottom: none;
+}
+
+.agenda-date {
+    color: var(--text-secondary);
+    margin-right: 8px;
+}
+
+.agenda-time {
+    color: var(--accent);
+    margin-right: 8px;
+}
+
+.agenda-reminder {
+    font-size: 0.85em;
+    color: var(--orange);
+}
+
+.feed-url-row {
+    display: flex;
+    gap: 10px;
+    margin: 12px 0;
+}
+
+.feed-url-row input {
+    flex: 1;
+    padding: 10px 12px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    background: var(--bg-card);
+    color: var(--text-primary);
+    font: inherit;
+    font-size: 0.9rem;
+}
+
+.feed-instructions {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+}
+
+.text-muted {
+    color: var(--text-tertiary);
+    padding: 12px;
+}
+
 /* ── Responsive ────────────────────────────────────── */
 @media (max-width: 640px) {
     body {

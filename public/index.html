@@ -15,6 +15,61 @@
 </head>
 
 <body>
+    <div id="authScreen" class="screen">
+        <div class="auth-card">
+            <h1>Meal Planner</h1>
+            <p class="auth-subtitle">Sign in or create an account</p>
+            <form id="authForm" class="auth-form">
+                <input type="text" id="authUsername" placeholder="Username" required autocomplete="username" />
+                <input type="password" id="authPassword" placeholder="Password" required autocomplete="current-password" />
+                <div id="authError" class="auth-error" style="display: none;"></div>
+                <div class="auth-buttons">
+                    <button type="button" class="btn-secondary" id="btnLogin">Log in</button>
+                    <button type="button" class="btn-primary" id="btnRegister">Register</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="dashboardScreen" class="screen" style="display: none;">
+        <header class="dashboard-header">
+            <h1>Meal Planner</h1>
+            <span id="dashboardUsername" class="dashboard-user"></span>
+            <div class="dashboard-actions">
+                <a href="#" id="btnCreatePlan" class="btn-primary">Create new plan</a>
+                <button type="button" id="btnLogout" class="btn-secondary">Log out</button>
+            </div>
+        </header>
+        <section class="dashboard-content">
+            <h2>Your plans</h2>
+            <div id="weekList" class="week-list"></div>
+            <p id="emptyPlans" class="empty-state" style="display: none;">You don't have any plans yet. <strong>Create your first plan</strong> to get started.</p>
+        </section>
+    </div>
+
+    <div id="viewPlanScreen" class="screen" style="display: none;">
+        <header class="view-plan-header">
+            <a href="#" id="backToDashboard" class="back-link">← Back to my plans</a>
+            <h2 id="viewPlanWeekTitle">Week plan</h2>
+        </header>
+        <div id="viewPlanGrid" class="plan-grid"></div>
+        <section class="agenda-section">
+            <h3>Agenda &amp; reminders</h3>
+            <p class="agenda-hint">Meals and prep tasks. Items with a reminder will trigger a <strong>WhatsApp message</strong> at the time shown.</p>
+            <div id="agendaList" class="agenda-list"></div>
+        </section>
+        <section class="calendar-feed-section">
+            <h3>Add to your calendar</h3>
+            <p>Subscribe to this feed in Google Calendar, Outlook, or Apple Calendar to see your meals there.</p>
+            <div class="feed-url-row">
+                <input type="text" id="feedUrlInput" readonly />
+                <button type="button" id="btnCopyFeed" class="btn-secondary">Copy URL</button>
+            </div>
+            <p class="feed-instructions">Google: Add by URL · Outlook: Add calendar → Subscribe from web · Apple: File → New Calendar Subscription</p>
+        </section>
+    </div>
+
+    <div id="wizardScreen" class="screen" style="display: none;">
     <div class="app-container">
         <!-- Progress Bar -->
         <div class="progress-bar">
@@ -235,8 +290,7 @@
 
                 <!-- Bottom Actions -->
                 <div class="wa-bottom-actions">
-                    <button class="btn-back" onclick="location.reload()" style="margin-top: 0;">Plan Another
-                        Week</button>
+                    <button class="btn-back" id="btnBackToPlans" style="margin-top: 0;">Back to my plans</button>
                 </div>
             </div>
         </div>
@@ -252,8 +306,8 @@
             </div>
         </div>
     </div>
+    </div>
 
     <script src="app.js"></script>
 </body>
-
 </html>

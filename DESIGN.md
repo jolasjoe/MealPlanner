@@ -1,5 +1,26 @@
 # Meal Planner: South Indian Diet Design Doc
 
+## Status (Feb 2026)
+
+### Implemented
+- **User authentication**: Register / login with bcrypt-hashed passwords, session-based auth (in-memory by default; optional SQLite sessions via `MEALPLANNER_USE_SQLITE_SESSIONS=1`).
+- **Multi-user support**: Each user's plans, profile, and preferences are isolated by `user_id`. Designed for hosted, multi-user deployment.
+- **Recipe engine**: SQLite schema (`recipes`, `user_profiles`, `meal_plans`), health-condition filters for the top 10 Indian chronic conditions, basic batter lifecycle support (`is_fermented`, `batter_yield_servings`), household-size aware weekly plan generation.
+- **Plan persistence**: Save, list, and view meal plans per user per week (Monday–Sunday). One plan per user per calendar week; saving replaces any existing plan for that week.
+- **4-step web UI**: Household size → diet → conditions → review/confirm, with login/register screen and a dashboard showing saved plan weeks.
+- **In-app agenda calendar**: Shows meals and prep tasks for a selected week, with labels indicating when the user will receive WhatsApp reminders (7:00 AM daily menu, 8:00 PM prep).
+- **.ics calendar feed**: Per-user iCal feed (`/api/calendar/feed.ics?token=SECRET`) for subscribing in Google Calendar, Outlook, or Apple Calendar. Token-based access; no OAuth required.
+- **WhatsApp integration**: QR-based linking, chat selection, and a **test reminder run** (1 second = 1 day).
+
+### Planned / not yet implemented
+- `batter_tracking` and `prep_tasks` as standalone DB-driven flows
+- Festival-calendar logic and strict thali-composition constraints
+- Cron-based WhatsApp reminders running on a VPS
+- Meal plan templates (save/reuse plans across weeks)
+- Rate-limiting on login/register endpoints
+
+The rest of this document describes the **target system**; use the status notes above to distinguish what is live vs. future work.
+
 ## 1. Advanced South Indian Specific Optimizations
 
 ### A. The "Batter Lifecycle" Management
